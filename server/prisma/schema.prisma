@@ -1,0 +1,81 @@
+// Peri backend data model.
+// User (mirrors a Clerk account) -> Profile[] (each tracked person) -> Cycle[].
+// NotificationState/NotificationLog drive idempotent phase-transition emails.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id         String   @id // Clerk userId (e.g. "user_2abc...")
+  email      String   @unique // owner's notification address
+  emailOptIn Boolean  @default(true)
+  language   String   @default("en")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  profiles Profile[]
+}
+
+model Profile {
+  id                 String   @id @default(cuid())
+  userId             String
+  name               String
+  color              String? // accent color used by the profile switcher
+  timezone           String   @default("UTC") // IANA, e.g. "Asia/Kolkata"
+  maxDisplayedCycles Int      @default(6)
+  notifyPeriod       Boolean  @default(true)
+  notifyOvulation    Boolean  @default(true)
+  notifyPhaseChange  Boolean  @default(true)
+  isDefault          Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cycles            Cycle[]
+  notificationState NotificationState?
+  notificationLogs  NotificationLog[]
+
+  @@index([userId])
+}
+
+model Cycle {
+  id           String @id @default(cuid())
+  profileId    String
+  cycleLength  Int // 0 for the current (in-progress) cycle
+  periodLength Int
+  startDate    String // "yyyy-MM-dd" — kept as a string so date-fns math is identical to the app
+  position     Int // ordering index; 0 is the most-recent cycle
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+}
+
+model NotificationState {
+  profileId          String  @id
+  lastPhaseId        String? // last phase we emailed about
+  lastPhaseStartDate String? // the cycle.startDate the phase belonged to
+  lastNotifiedOn     String? // "yyyy-MM-dd" — double-send guard
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  profileId String
+  type      String // period_upcoming | period_started | ovulation_started | ovulation_ended | phase_started
+  phaseId   String?
+  sentAt    DateTime @default(now())
+  meta      Json?
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+}

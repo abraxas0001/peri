@@ -1,0 +1,83 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2px 12px 6px;
+  box-sizing: border-box;
+}
+
+.topbar-menu {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.topbar-badge {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Flexible middle that holds the profile switcher and lets it scroll when there
+   are many profiles, keeping the menu (left) and nav (right) pinned. */
+.topbar-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-mid .profile-switcher {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.topbar-nav {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+}
+
+.topbar-tab {
+  --border-radius: 10px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --box-shadow: none;
+  --background: var(--ion-color-light);
+  --background-hover: var(--ion-color-light);
+  --background-activated: var(--ion-color-light);
+  --color: var(--ion-color-dark-basic);
+  height: 30px;
+  margin: 0;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.topbar-tab.dark {
+  --background: var(--ion-color-calendar-dark);
+  --background-hover: var(--ion-color-calendar-dark);
+  --background-activated: var(--ion-color-calendar-dark);
+  --color: var(--ion-color-dark-dark);
+}
+
+.topbar-tab-active {
+  --background: var(--ion-color-dark-basic);
+  --background-hover: var(--ion-color-dark-basic);
+  --background-activated: var(--ion-color-dark-basic);
+  --color: #ffffff;
+  font-weight: 600;
+}
+
+.topbar-tab-active.dark {
+  --background: var(--ion-color-dark-dark);
+  --background-hover: var(--ion-color-dark-dark);
+  --background-activated: var(--ion-color-dark-dark);
+  --color: #000000;
+}

@@ -1,0 +1,113 @@
+.phase-hero {
+  background: var(--ion-color-calendar-basic);
+  border-left: 5px solid;
+  border-radius: 20px;
+  padding: 20px 20px 18px;
+  max-width: 420px;
+  margin: 0 auto 18px;
+  box-shadow: 0 10px 30px rgba(76, 59, 157, 0.12);
+}
+
+.phase-hero-dark {
+  background: var(--ion-color-calendar-dark);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.phase-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.phase-hero-emoji {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.phase-hero-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phase-hero-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.phase-hero-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phase-hero-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.phase-hero-chip-outline {
+  background: transparent !important;
+  color: var(--ion-color-medium);
+  border: 1px solid var(--ion-color-medium);
+}
+
+.phase-hero-headline {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+}
+
+.phase-hero-headline-title {
+  font-size: 15px;
+  color: var(--ion-color-medium);
+}
+
+.phase-hero-headline-days {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.phase-hero-nextdate {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  margin-top: 2px;
+}
+
+.phase-hero-vibe {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ion-color-medium);
+}
+
+.phase-hero-estimate {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ion-color-medium);
+  font-style: italic;
+}
+
+.phase-hero-fertility {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+  cursor: pointer;
+}
+
+.phase-hero-fertility ion-icon {
+  font-size: 18px;
+}

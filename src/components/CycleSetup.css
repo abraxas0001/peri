@@ -1,0 +1,60 @@
+.cycle-setup {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.cs-field {
+  margin-bottom: 22px;
+}
+
+.cs-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ion-color-text-basic);
+}
+
+.dark .cs-label {
+  color: var(--ion-color-text-dark);
+}
+
+.cs-hint {
+  margin: 3px 0 10px;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+.cs-calendar {
+  border-radius: 18px;
+  margin-top: 6px;
+}
+
+.cs-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(102, 84, 191, 0.08);
+  border-radius: 14px;
+  padding: 4px 8px;
+  max-width: 240px;
+}
+
+.dark .cs-stepper {
+  background: rgba(175, 176, 221, 0.12);
+}
+
+.cs-stepper-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ion-color-dark-basic);
+}
+
+.dark .cs-stepper-value {
+  color: var(--ion-color-dark-dark);
+}
+
+.cs-stepper-value small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ion-color-medium);
+}

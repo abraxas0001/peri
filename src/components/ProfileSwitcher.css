@@ -1,0 +1,47 @@
+.profile-switcher {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 4px 16px 8px;
+  box-sizing: border-box;
+}
+
+.profile-switcher-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  align-items: center;
+  scrollbar-width: none;
+  /* inner padding so the active chip's outline/shadow isn't clipped */
+  padding: 3px 2px;
+}
+
+.profile-switcher-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-switcher ion-chip {
+  flex: 0 0 auto;
+  margin: 0;
+  height: 34px;
+  --color: var(--ion-color-medium);
+}
+
+.profile-switcher ion-chip ion-icon {
+  font-size: 18px;
+}
+
+.profile-chip-active {
+  --background: var(--ion-color-dark-basic);
+  --color: #ffffff;
+  font-weight: 600;
+}
+
+.profile-switcher-dark .profile-chip-active {
+  --background: var(--ion-color-dark-dark);
+  --color: #000000;
+}
+
+.profile-chip-add {
+  --color: var(--ion-color-medium);
+  border-style: dashed;
+}

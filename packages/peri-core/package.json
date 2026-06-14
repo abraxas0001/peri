@@ -1,0 +1,18 @@
+{
+  "name": "@peri/core",
+  "version": "1.0.0",
+  "description": "Pure, framework-agnostic cycle/phase calculation engine shared by the Peri web app and the backend.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "date-fns": "^2.30.0"
+  }
+}

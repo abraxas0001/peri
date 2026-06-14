@@ -1,0 +1,236 @@
+.cycle-calendar {
+  --cc-period: #d4567a;
+  --cc-period-soft: rgba(212, 86, 122, 0.16);
+  --cc-ovulation: #3c9b9e;
+  --cc-ovulation-soft: rgba(60, 155, 158, 0.16);
+  --cc-forecast: rgba(212, 86, 122, 0.65);
+  --cc-today-ring: #6654bf;
+  --cc-text: #2b2b33;
+  --cc-muted: #9a9aa6;
+  --cc-surface: #ffffff;
+
+  background: var(--cc-surface);
+  border-radius: 20px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 10px 30px rgba(76, 59, 157, 0.12);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cycle-calendar.dark {
+  --cc-period: #e0789a;
+  --cc-period-soft: rgba(224, 120, 154, 0.18);
+  --cc-ovulation: #50a5a8;
+  --cc-ovulation-soft: rgba(80, 165, 168, 0.18);
+  --cc-forecast: rgba(224, 120, 154, 0.55);
+  --cc-today-ring: #afb0dd;
+  --cc-text: #dee1e7;
+  --cc-muted: #6d6d77;
+  --cc-surface: #2a2a2a;
+}
+
+.cc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.cc-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cc-header-actions ion-button {
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin: 0;
+}
+
+.cc-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cc-text);
+  text-transform: capitalize;
+}
+
+.cc-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.cc-weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cc-muted);
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cc-day {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--cc-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.08s ease;
+}
+
+.cc-day:hover {
+  background-color: rgba(102, 84, 191, 0.1);
+}
+
+.cc-day.cc-period:hover,
+.cc-day.cc-ovulation:hover {
+  filter: brightness(1.08);
+}
+
+.cc-day:active {
+  transform: scale(0.92);
+}
+
+.cc-outside {
+  color: var(--cc-muted);
+  opacity: 0.5;
+}
+
+.cc-period {
+  background: var(--cc-period);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cc-ovulation {
+  background: var(--cc-ovulation);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cc-forecast {
+  background: var(--cc-period-soft);
+  border: 1px dashed var(--cc-forecast);
+  color: var(--cc-period);
+}
+
+/* Subtle "today" indicator: a small dot under the number, not a loud ring. */
+.cc-today {
+  font-weight: 600;
+}
+
+.cc-today::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cc-today-ring);
+}
+
+.cc-today.cc-period::after,
+.cc-today.cc-ovulation::after {
+  background: #ffffff;
+}
+
+.cc-selected {
+  outline: 2px solid var(--cc-today-ring);
+  outline-offset: 1px;
+}
+
+.cc-caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 2px 0 12px;
+  padding: 8px 12px;
+  background: rgba(150, 150, 160, 0.1);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--cc-text);
+}
+
+.cc-caption-kind {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-period-text {
+  color: var(--cc-period);
+}
+.cc-ovulation-text {
+  color: var(--cc-ovulation);
+}
+.cc-forecast-text {
+  color: var(--cc-period);
+}
+.cc-none-text {
+  color: var(--cc-muted);
+}
+
+.cc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(150, 150, 160, 0.18);
+}
+
+.cc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cc-text);
+}
+
+.cc-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cc-swatch.cc-period {
+  background: var(--cc-period);
+}
+.cc-swatch.cc-ovulation {
+  background: var(--cc-ovulation);
+}
+.cc-swatch.cc-forecast {
+  background: var(--cc-period-soft);
+  border: 1px dashed var(--cc-forecast);
+}
+.cc-swatch.cc-today-swatch {
+  background: transparent;
+  position: relative;
+}
+
+.cc-swatch.cc-today-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cc-today-ring);
+}
